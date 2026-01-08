@@ -20,34 +20,33 @@ public class BookingActivity extends AppCompatActivity {
     EditText etNama, etTanggal, etWaktu;
     CheckBox cbPotong, cbCreambath, cbJenggot;
     Spinner spBarber;
-    TextView btnClose;
+    TextView btnClose; // Tombol kembali di header
     Button btnSimpan;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // ⚠️ PASTIKAN NAMA FILE INI BENAR
         setContentView(R.layout.activity_booking);
 
+        // Inisialisasi View
         etNama = findViewById(R.id.etNama);
         etTanggal = findViewById(R.id.etTanggal);
         etWaktu = findViewById(R.id.etWaktu);
-
         cbPotong = findViewById(R.id.cbPotong);
         cbCreambath = findViewById(R.id.cbCreambath);
         cbJenggot = findViewById(R.id.cbJenggot);
-
         spBarber = findViewById(R.id.spBarber);
+
+        // Sesuaikan ID ini dengan XML baru
         btnClose = findViewById(R.id.btnClose);
         btnSimpan = findViewById(R.id.btnSimpan);
 
-        // Spinner barber
+        // Data Dummy Barber
         String[] barber = {
-                "Pilih Barber",
-                "Andi ⭐⭐⭐⭐",
-                "Budi ⭐⭐⭐⭐⭐",
-                "Rizky ⭐⭐⭐⭐"
+                "- Pilih Barber Favorit -",
+                "Andi (Expert Cut)",
+                "Budi (Top Stylist)",
+                "Rizky (Junior Barber)"
         };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -57,37 +56,41 @@ public class BookingActivity extends AppCompatActivity {
         );
         spBarber.setAdapter(adapter);
 
-        // Close
+        // Tombol Kembali
         btnClose.setOnClickListener(v -> finish());
 
-        // Date picker
+        // Logika Date Picker
         etTanggal.setOnClickListener(v -> {
             Calendar cal = Calendar.getInstance();
             new DatePickerDialog(this,
                     (view, y, m, d) ->
-                            etTanggal.setText(d + "-" + (m + 1) + "-" + y),
+                            etTanggal.setText(String.format("%02d-%02d-%d", d, m + 1, y)),
                     cal.get(Calendar.YEAR),
                     cal.get(Calendar.MONTH),
                     cal.get(Calendar.DAY_OF_MONTH)
             ).show();
         });
 
-        // Time picker
+        // Logika Time Picker
         etWaktu.setOnClickListener(v -> {
             Calendar cal = Calendar.getInstance();
             new TimePickerDialog(this,
                     (view, h, m) ->
-                            etWaktu.setText(h + ":" + String.format("%02d", m)),
+                            etWaktu.setText(String.format("%02d:%02d", h, m)),
                     cal.get(Calendar.HOUR_OF_DAY),
                     cal.get(Calendar.MINUTE),
                     true
             ).show();
         });
 
-        btnSimpan.setOnClickListener(v ->
-                Toast.makeText(this,
-                        "Janji temu berhasil disimpan",
-                        Toast.LENGTH_SHORT).show()
-        );
+        // Tombol Simpan
+        btnSimpan.setOnClickListener(v -> {
+            if (etNama.getText().toString().isEmpty()) {
+                etNama.setError("Nama harus diisi");
+                return;
+            }
+            Toast.makeText(this, "Booking Berhasil Disimpan!", Toast.LENGTH_SHORT).show();
+            finish(); // Kembali ke menu utama setelah simpan
+        });
     }
 }

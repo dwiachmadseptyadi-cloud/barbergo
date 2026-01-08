@@ -13,9 +13,10 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Button btnBuatJanji = findViewById(R.id.btnBuatJanji);
+        // PERBAIKAN: Menggunakan ID yang sesuai dengan XML baru (btnAddBooking)
+        Button btnAddBooking = findViewById(R.id.btnAddBooking);
 
-        btnBuatJanji.setOnClickListener(v -> {
+        btnAddBooking.setOnClickListener(v -> {
             Intent intent = new Intent(
                     MainActivity.this,
                     BookingActivity.class

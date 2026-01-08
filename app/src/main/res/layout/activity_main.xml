@@ -3,9 +3,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#FFFFFF">
 
-    <!-- HEADER -->
     <RelativeLayout
         android:padding="20dp"
         android:layout_width="match_parent"
@@ -42,7 +42,6 @@
             android:layout_height="wrap_content" />
     </RelativeLayout>
 
-    <!-- BUTTON BOOKING -->
     <Button
         android:id="@+id/btnAddBooking"
         android:text="+  BUAT BOOKING BARU"
@@ -54,7 +53,6 @@
         android:layout_width="match_parent"
         android:layout_height="56dp" />
 
-    <!-- SECTION TITLE -->
     <LinearLayout
         android:orientation="horizontal"
         android:paddingHorizontal="20dp"
@@ -70,7 +68,6 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content" />
 
-        <!-- BADGE -->
         <TextView
             android:text="0 Aktif"
             android:textSize="10sp"
@@ -82,7 +79,6 @@
             android:layout_height="wrap_content" />
     </LinearLayout>
 
-    <!-- EMPTY STATE CARD -->
     <LinearLayout
         android:orientation="vertical"
         android:gravity="center"
@@ -100,13 +96,11 @@
             android:layout_height="wrap_content" />
     </LinearLayout>
 
-    <!-- SPACER -->
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- FOOTER -->
     <TextView
         android:text="© 2025 BARBERGO PREMIUM SYSTEM"
         android:textSize="10sp"
