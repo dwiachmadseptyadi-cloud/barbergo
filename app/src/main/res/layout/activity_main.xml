@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- HEADER -->
+    <RelativeLayout
+        android:padding="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_alignParentStart="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="BARBERGO"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#111827"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="PREMIUM BARBERSHOP SOLUTION"
+                android:textSize="10sp"
+                android:textColor="#9CA3AF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <TextView
+            android:text="v2.4"
+            android:textSize="12sp"
+            android:textColor="#9CA3AF"
+            android:layout_alignParentEnd="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </RelativeLayout>
+
+    <!-- BUTTON BOOKING -->
+    <Button
+        android:id="@+id/btnAddBooking"
+        android:text="+  BUAT BOOKING BARU"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#0F172A"
+        android:layout_margin="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="56dp" />
+
+    <!-- SECTION TITLE -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:text="JANJI TEMU MENDATANG"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:textColor="#6B7280"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content" />
+
+        <!-- BADGE -->
+        <TextView
+            android:text="0 Aktif"
+            android:textSize="10sp"
+            android:textColor="#166534"
+            android:background="#DCFCE7"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <!-- EMPTY STATE CARD -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_margin="20dp"
+        android:background="#F9FAFB"
+        android:padding="30dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:text="Belum ada booking aktif."
+            android:textSize="14sp"
+            android:textColor="#9CA3AF"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <!-- SPACER -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- FOOTER -->
+    <TextView
+        android:text="© 2025 BARBERGO PREMIUM SYSTEM"
+        android:textSize="10sp"
+        android:textColor="#9CA3AF"
+        android:gravity="center"
+        android:padding="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
